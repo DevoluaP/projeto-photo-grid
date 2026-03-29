@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Photo Grid</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="site-header">
+      <div class="site-logo">LENS<span>.</span></div>
+      <div class="header-controls">
+        <div class="search-wrap">
+          <div class="search-icon">&#128269;</div>
+          <input
+            class="search-input"
+            type="text"
+            placeholder="Search photos..."
+            oninput="filterSearch(this.value)"
+          />
+        </div>
+        <div
+          class="layout-btn active"
+          onclick="setLayout(this, 4)"
+          title="4 columns"
+        >
+          &#9632;&#9632;
+        </div>
+        <div class="layout-btn" onclick="setLayout(this, 3)" title="3 columns">
+          &#9632;&#9632;&#9632;
+        </div>
+        <div class="layout-btn" onclick="setLayout(this, 2)" title="2 columns">
+          &#9608;&#9608;
+        </div>
+      </div>
+    </div>
+    <div class="filter-bar">
+      <div class="filter-chip active" onclick="filterCat(this, 'all')">All</div>
+      <div class="filter-chip" onclick="filterCat(this, 'nature')">Nature</div>
+      <div class="filter-chip" onclick="filterCat(this, 'architecture')">
+        Architecture
+      </div>
+      <div class="filter-chip" onclick="filterCat(this, 'abstract')">
+        Abstract
+      </div>
+      <div class="filter-chip" onclick="filterCat(this, 'portrait')">
+        Portrait
+      </div>
+      <div class="filter-chip" onclick="filterCat(this, 'street')">Street</div>
+      <div class="filter-chip" onclick="filterCat(this, 'minimal')">
+        Minimal
+      </div>
+    </div>
+    <div class="grid-wrap">
+      <div class="masonry" id="masonry"></div>
+      <div class="load-more" id="loadMore">
+        <div class="loading-dots">
+          <div class="loading-dot"></div>
+          <div class="loading-dot"></div>
+          <div class="loading-dot"></div>
+        </div>
+        Loading more...
+      </div>
+    </div>
+
+    <div class="lightbox" id="lightbox" onclick="closeLb(event)">
+      <button
+        class="lb-close"
+        onclick="document.getElementById('lightbox').classList.remove('open')"
+      >
+        x
+      </button>
+      <div class="lb-card" id="lbCard" onclick="event.stopPropagation()">
+        <div class="lb-image" id="lbImage"></div>
+        <div class="lb-info" id="lbInfo"></div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
